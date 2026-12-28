@@ -1,30 +1,44 @@
 var audioOn = false;
+var currentAudio = null;
 var doneCount = 0;
 var savedMin = 0;
 var nextTicket = 4;
+
 var queue = [
     "BN-001: Nguyễn Văn An (Vai gáy - 10 kim)",
     "BN-002: Trần Thị Bình (Thần kinh tọa - 14 kim)",
     "BN-003: Lê Minh Châu (Liệt VII - 8 kim)"
 ];
+
 var bedState = {};
 for (var i = 1; i <= 10; i++) {
     bedState[i] = { status: "EMPTY", sec: 0, patient: "", warned: false };
 }
 
-function extractPatientName(recordStr) {
-    var afterColon = recordStr.split(":")[1] || recordStr;
-    var pureName = afterColon.split("(")[0] || afterColon;
-    return pureName.trim();
+function playAudioFile(fileName) {
+    if (!audioOn) return;
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+    currentAudio = new Audio("audio/" + fileName + ".mp3");
+    currentAudio.play().catch(function(err) {
+        console.log("Loi phat am thanh MP3:", err);
+    });
 }
 
-function extractTicketNumber(recordStr) {
-    var ticketPart = recordStr.split(":")[0] || "";
-    return ticketPart.replace("BN-", "").trim();
+function enableAudio() {
+    audioOn = true;
+    var b = document.getElementById("audioBtn");
+    b.style.background = "#059669";
+    b.innerText = "🔊 Loa Bật";
+    playAudioFile("san_sang");
 }
 
 function initBeds() {
     var grid = document.getElementById("bedsGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
     for (var i = 1; i <= 10; i++) {
         var card = document.createElement("div");
         card.id = "card-" + i;
@@ -52,7 +66,9 @@ function initBeds() {
         btn.className = "btn";
         btn.innerText = "Nhận BN";
         btn.setAttribute("data-id", i);
-        btn.onclick = function() { handleBed(Number(this.getAttribute("data-id"))); };
+        btn.onclick = function() {
+            handleBed(Number(this.getAttribute("data-id")));
+        };
 
         card.appendChild(title);
         card.appendChild(time);
@@ -61,50 +77,6 @@ function initBeds() {
         grid.appendChild(card);
     }
 }
-
-var viVoice = null;
-
-function loadVietnameseVoice() {
-    if (!window.speechSynthesis) return;
-    var voices = window.speechSynthesis.getVoices();
-    for (var i = 0; i < voices.length; i++) {
-        // Ưu tiên giọng HoaiMy/NamMinh trên Edge hoặc giọng Google/Linh/An trên Chrome/iOS
-        if (voices[i].lang.indexOf("vi") !== -1) {
-            viVoice = voices[i];
-            if (voices[i].name.indexOf("HoaiMy") !== -1 || voices[i].name.indexOf("Google") !== -1) {
-                break;
-            }
-        }
-    }
-}
-
-if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
-    window.speechSynthesis.onvoiceschanged = loadVietnameseVoice;
-}
-
-function enableAudio() {
-    audioOn = true;
-    loadVietnameseVoice();
-    var b = document.getElementById("audioBtn");
-    b.style.background = "#059669";
-    b.innerText = "🔊 Loa Bật";
-    speakText("Hệ thống loa điều phối tự động đã sẵn sàng.");
-}
-
-function speakText(msg) {
-    if (!audioOn) return;
-    if (window.speechSynthesis) {
-        if (!viVoice) loadVietnameseVoice();
-        if (viVoice) {
-            window.speechSynthesis.cancel();
-            var u = new SpeechSynthesisUtterance(msg);
-            u.voice = viVoice;
-            u.lang = "vi-VN";
-            u.rate = 0.95;
-            window.speechSynthesis.speak(u);
-            return;
-        }
-    }
 
 function showTab(name) {
     var list = ["beds", "map", "queue", "report"];
@@ -120,7 +92,10 @@ function showTab(name) {
 function addPatient() {
     var name = document.getElementById("ptName").value.trim();
     var proto = document.getElementById("ptProto").value;
-    if (!name) { alert("Vui lòng nhập tên bệnh nhân!"); return; }
+    if (!name) {
+        alert("Vui lòng nhập tên bệnh nhân!");
+        return;
+    }
     var ticketCode = String(nextTicket++).padStart(3, "0");
     queue.push("BN-" + ticketCode + ": " + name + " (" + proto + ")");
     document.getElementById("ptName").value = "";
@@ -131,16 +106,18 @@ function addPatient() {
 function handleBed(id) {
     var st = bedState[id];
     if (st.status === "EMPTY") {
-        if (queue.length === 0) { alert("Hàng đợi trống! Hãy sang mục Cấp Số."); showTab("queue"); return; }
+        if (queue.length === 0) {
+            alert("Hàng đợi trống! Hãy sang mục Cấp Số.");
+            showTab("queue");
+            return;
+        }
         var pt = queue.shift();
         var fast = document.getElementById("fastMode").checked;
         st.status = "ACTIVE";
         st.sec = fast ? 123 : 1200;
         st.patient = pt;
         st.warned = false;
-        
-        var ptName = extractPatientName(pt);
-        speakText("Mời bệnh nhân " + ptName + " vào giường số " + id + ".");
+        playAudioFile("vao_giuong_" + id);
     } else {
         st.status = "EMPTY";
         st.sec = 0;
@@ -196,7 +173,9 @@ function fmtTime(s) {
 function updateTextViews() {
     document.getElementById("statDone").innerText = doneCount + " ca";
     document.getElementById("statSaved").innerText = savedMin + " phút";
-    document.getElementById("queueText").innerText = queue.length > 0 ? ("Hàng đợi hiện tại:\n• " + queue.join("\n• ")) : "Hiện không có bệnh nhân chờ.";
+    document.getElementById("queueText").innerText = queue.length > 0
+        ? ("Hàng đợi hiện tại:\n• " + queue.join("\n• "))
+        : "Hiện không có bệnh nhân chờ.";
     var rev = (doneCount * 180000).toLocaleString("vi-VN");
     document.getElementById("reportSummary").innerText =
         "• Tổng số ca hoàn thành: " + doneCount + " ca\n" +
@@ -220,18 +199,11 @@ setInterval(function() {
                 st.status = "WARNING";
                 st.warned = true;
                 moveRobotTo(id);
-                if (queue.length > 0) {
-                    var nextRecord = queue[0];
-                    var nextTicketNum = extractTicketNumber(nextRecord);
-                    var nextPtName = extractPatientName(nextRecord);
-                    speakText("Mời bệnh nhân số " + nextTicketNum + ", " + nextPtName + ", chuẩn bị vào giường số " + id + ".");
-                } else {
-                    speakText("Giường số " + id + " còn 2 phút, xe robot đang mang khay tới.");
-                }
+                playAudioFile("chuan_bi_" + id);
             }
             if (st.sec === 0 && st.status !== "FINISHED") {
                 st.status = "FINISHED";
-                speakText("Giường số " + id + " đã hết thời gian điện châm.");
+                playAudioFile("het_gio_" + id);
             }
             refreshBedUI(id);
         }
@@ -251,7 +223,8 @@ function moveRobotTo(bedId) {
 }
 
 function moveRobotDock() {
-    tx = 180; ty = 385;
+    tx = 180;
+    ty = 385;
     document.getElementById("robotBadge").innerText = "Về trạm";
 }
 
@@ -282,7 +255,9 @@ function loopMap() {
     hy += hdir * 0.8;
     if (hy > 320 || hy < 50) hdir *= -1;
     ctx.fillStyle = "#f43f5e";
-    ctx.beginPath(); ctx.arc(hx, hy, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath();
+    ctx.arc(hx, hy, 7, 0, Math.PI * 2);
+    ctx.fill();
 
     var blocked = Math.hypot(hx - rx, hy - ry) < 28;
     if (!blocked) {
@@ -292,9 +267,13 @@ function loopMap() {
     }
 
     ctx.fillStyle = blocked ? "rgba(244,63,94,0.25)" : "rgba(56,189,248,0.2)";
-    ctx.beginPath(); ctx.arc(rx, ry, 32, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath();
+    ctx.arc(rx, ry, 32, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = blocked ? "#f43f5e" : "#38bdf8";
-    ctx.beginPath(); ctx.arc(rx, ry, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath();
+    ctx.arc(rx, ry, 12, 0, Math.PI * 2);
+    ctx.fill();
 
     requestAnimationFrame(loopMap);
 }
@@ -302,3 +281,4 @@ function loopMap() {
 initBeds();
 updateTextViews();
 loopMap();
+
