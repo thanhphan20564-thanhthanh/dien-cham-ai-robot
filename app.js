@@ -68,9 +68,12 @@ function loadVietnameseVoice() {
     if (!window.speechSynthesis) return;
     var voices = window.speechSynthesis.getVoices();
     for (var i = 0; i < voices.length; i++) {
+        // Ưu tiên giọng HoaiMy/NamMinh trên Edge hoặc giọng Google/Linh/An trên Chrome/iOS
         if (voices[i].lang.indexOf("vi") !== -1) {
             viVoice = voices[i];
-            break;
+            if (voices[i].name.indexOf("HoaiMy") !== -1 || voices[i].name.indexOf("Google") !== -1) {
+                break;
+            }
         }
     }
 }
@@ -89,17 +92,19 @@ function enableAudio() {
 }
 
 function speakText(msg) {
-    if (!audioOn || !window.speechSynthesis) return;
-    if (!viVoice) loadVietnameseVoice();
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(msg);
-    u.lang = "vi-VN";
-    if (viVoice) {
-        u.voice = viVoice;
+    if (!audioOn) return;
+    if (window.speechSynthesis) {
+        if (!viVoice) loadVietnameseVoice();
+        if (viVoice) {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(msg);
+            u.voice = viVoice;
+            u.lang = "vi-VN";
+            u.rate = 0.95;
+            window.speechSynthesis.speak(u);
+            return;
+        }
     }
-    u.rate = 0.95;
-    window.speechSynthesis.speak(u);
-}
 
 function showTab(name) {
     var list = ["beds", "map", "queue", "report"];
