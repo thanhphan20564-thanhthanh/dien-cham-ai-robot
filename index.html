@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Trợ Lý Điện Châm AI & Robot</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: calc(env(safe-area-inset-bottom) + 76px);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+        input, select { font-size: 16px !important; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans select-none">
+
+    <!-- Header cố định -->
+    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex justify-between items-center">
+        <div>
+            <h1 class="text-base font-bold text-emerald-400 tracking-tight">ĐIỀU PHỐI ĐIỆN CHÂM AI</h1>
+            <p class="text-[11px] text-slate-400">Hệ thống Giường Thông Minh & Robot LiDAR</p>
+        </div>
+        <button id="audioBtn" onclick="toggleAudio()" class="bg-amber-600 active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-full shadow-lg flex items-center gap-1 transition">
+            <span>🔊</span> <span id="audioText">Bật Loa</span>
+        </button>
+    </header>
+
+    <!-- Thanh chỉ số hiệu quả nhanh -->
+    <div class="bg-slate-900/70 border-b border-slate-800 px-3 py-2 grid grid-cols-3 gap-2 text-center">
+        <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800">
+            <div class="text-[10px] text-slate-400">Ca xong hôm nay</div>
+            <div id="statDone" class="text-sm font-extrabold text-white">0 ca</div>
+        </div>
+        <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800">
+            <div class="text-[10px] text-slate-400">Tiết kiệm</div>
+            <div id="statSaved" class="text-sm font-extrabold text-emerald-400">0 phút</div>
+        </div>
+        <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800">
+            <div class="text-[10px] text-slate-400">Robot AGV</div>
+            <div id="robotStateBadge" class="text-xs font-bold text-sky-400 mt-0.5 truncate">Tại trạm sạc</div>
+        </div>
+    </div>
+
+    <!-- TAB 1: DASHBOARD 10 GIƯỜNG -->
+    <main id="tab-beds" class="p-3 space-y-3">
+        <div class="flex justify-between items-center px-1">
+            <span class="text-xs font-semibold text-slate-300">10 GIƯỜNG ĐIỆN CHÂM</span>
+            <label class="flex items-center gap-1.5 text-[11px] text-amber-400 font-medium">
+                <input id="fastDemoToggle" type="checkbox" checked class="w-4 h-4 accent-amber-500 rounded">
+                <span>Demo nhanh (130s)</span>
+            </label>
+        </div>
+        <div id="bedsContainer" class="grid grid-cols-2 gap-3"></div>
+    </main>
+
+    <!-- TAB 2: BẢN ĐỒ 2D MÔ PHỎNG PHÒNG KHÁM 10M2 & XE TỰ HÀNH -->
+    <section id="tab-map" class="hidden p-3 space-y-3">
+        <div class="bg-slate-900 p-3 rounded-2xl border border-slate-800">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-xs font-bold text-sky-400 uppercase">Bản Đồ LiDAR 2D (Phòng 10m² - 10 Giường)</h2>
+                <span id="mapActionLabel" class="text-[11px] bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-full">Đang chờ lệnh</span>
+            </div>
+            <!-- Canvas mô phỏng không gian thực tế -->
+            <div class="relative w-full bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                <canvas id="clinicCanvas" width="360" height="420" class="w-full h-auto block"></canvas>
+            </div>
+            <div class="mt-2.5 grid grid-cols-2 gap-2">
+                <button onclick="simulateRobotToBed(Math.floor(Math.random()*10)+1, 'DELIVER')" class="bg-sky-600 active:bg-sky-500 text-white text-xs font-bold py-2.5 rounded-xl">
+                    🤖 Thử Giao Khay Ngẫu Nhiên
+                </button>
+                <button onclick="returnRobotToDock()" class="bg-slate-800 active:bg-slate-700 text-slate-200 text-xs font-bold py-2.5 rounded-xl">
+                    🔋 Gọi Xe Về Trạm Sạc
+                </button>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+                * Mô phỏng lộ trình xe tự hành LiDAR (vòng tròn xanh) tránh người đi lại (chấm đỏ) trong lối đi hẹp 0.9m để giao khay kim tới đúng đầu giường.
+            </p>
+        </div>
+    </section>
+
+    <!-- TAB 3: QUẦY LỄ TÂN & HÀNG ĐỢI -->
+    <section id="tab-queue" class="hidden p-4 space-y-4">
+        <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-3">
+            <h2 class="text-sm font-bold text-sky-400 uppercase">Cấp Số Bệnh Nhân Mới</h2>
+            <input id="inputName" type="text" placeholder="Nhập họ tên bệnh nhân..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-sky-500">
+            <select id="inputProtocol" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white">
+                <option value="Đau vai gáy (10 kim)">Đau vai gáy — Khay 10 kim</option>
+                <option value="Thần kinh tọa (14 kim)">Thần kinh tọa — Khay 14 kim</option>
+                <option value="Thoái hóa cột sống (12 kim)">Thoái hóa cột sống — Khay 12 kim</option>
+                <option value="Liệt dây VII (8 kim)">Liệt dây VII — Khay 8 kim</option>
+            </select>
+            <button onclick="addPatient()" class="w-full bg-sky-600 active:bg-sky-500 text-white font-bold py-3 rounded-xl shadow-lg">
+                + Đưa Vào Hàng Đợi
+            </button>
+        </div>
+
+        <div>
+            <h3 class="text-xs font-bold text-slate-400 uppercase mb-2 px-1">Danh sách chờ (<span id="queueTotal">0</span>)</h3>
+            <div id="queueContainer" class="space-y-2.5"></div>
+        </div>
+    </section>
+
+    <!-- TAB 4: TRA CỨU HUYỆT & BÁO CÁO DOANH THU ZALO -->
+    <section id="tab-report" class="hidden p-4 space-y-4">
+        <!-- Khối báo cáo cuối ngày gửi Zalo -->
+        <div class="bg-gradient-to-br from-emerald-950 to-slate-900 p-4 rounded-2xl border border-emerald-700/50 space-y-3">
+            <div class="flex justify-between items-center">
+                <h2 class="text-sm font-bold text-emerald-400 uppercase">Báo Cáo Hiệu Quả Cuối Ngày</h2>
+                <button onclick="resetDailyData()" class="text-[11px] text-rose-400 underline">Xóa dữ liệu ngày</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+                    <div class="text-slate-400">Tổng ca hoàn thành</div>
+                    <div id="repDone" class="text-lg font-black text-white mt-0.5">0 ca</div>
+                </div>
+                <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+                    <div class="text-slate-400">Doanh thu ước tính</div>
+                    <div id="repRevenue" class="text-lg font-black text-emerald-400 mt-0.5">0 đ</div>
+                </div>
+                <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+                    <div class="text-slate-400">Thời gian Robot tiết kiệm</div>
+                    <div id="repSaved" class="text-base font-bold text-sky-400 mt-0.5">0 phút</div>
+                </div>
+                <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+                    <div class="text-slate-400">Năng suất tăng thêm</div>
+                    <div id="repExtra" class="text-base font-bold text-amber-400 mt-0.5">+0 ca/sáng</div>
+                </div>
+            </div>
+            <button onclick="shareReportToZalo()" class="w-full bg-blue-600 active:bg-blue-500 text-white font-bold py-3 rounded-xl shadow-lg flex items-center justify-center gap-2">
+                <span>📤</span> <span>Copy & Gửi Báo Cáo Qua Zalo</span>
+            </button>
+        </div>
+
+        <!-- Khối tra cứu huyệt đạo -->
+        <div class="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 space-y-2.5">
+            <h2 class="text-xs font-bold text-slate-300 uppercase">Tra Cứu Huyệt & Khay Kim Nhanh</h2>
+            <input id="searchAcu" oninput="renderAcupoints()" type="text" placeholder="Tìm bệnh hoặc tên huyệt (vd: vai gáy, hợp cốc)..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white">
+            <div id="acuContainer" class="space-y-2 pt-1"></div>
+        </div>
+    </section>
+
+    <!-- Bottom Navigation Bar 4 Tab chuẩn iOS -->
+    <nav class="bottom-nav fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur border-t border-slate-800 grid grid-cols-4 z-40">
+        <button onclick="switchTab('beds')" id="nav-beds" class="py-2 flex flex-col items-center justify-center text-emerald-400 font-bold">
+            <span class="text-lg">🛏️</span>
+            <span class="text-[10px] mt-0.5">10 Giường</span>
+        </button>
+        <button onclick="switchTab('map')" id="nav-map" class="py-2 flex flex-col items-center justify-center text-slate-400">
+            <span class="text-lg">🤖</span>
+            <span class="text-[10px] mt-0.5">Bản Đồ Xe</span>
+        </button>
+        <button onclick="switchTab('queue')" id="nav-queue" class="py-2 flex flex-col items-center justify-center text-slate-400">
+            <span class="text-lg">📋</span>
+            <span class="text-[10px] mt-0.5">Cấp Số (<span id="navQueueBadge">3</span>)</span>
+        </button>
