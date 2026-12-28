@@ -62,8 +62,26 @@ function initBeds() {
     }
 }
 
+var viVoice = null;
+
+function loadVietnameseVoice() {
+    if (!window.speechSynthesis) return;
+    var voices = window.speechSynthesis.getVoices();
+    for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang.indexOf("vi") !== -1) {
+            viVoice = voices[i];
+            break;
+        }
+    }
+}
+
+if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = loadVietnameseVoice;
+}
+
 function enableAudio() {
     audioOn = true;
+    loadVietnameseVoice();
     var b = document.getElementById("audioBtn");
     b.style.background = "#059669";
     b.innerText = "🔊 Loa Bật";
@@ -72,9 +90,13 @@ function enableAudio() {
 
 function speakText(msg) {
     if (!audioOn || !window.speechSynthesis) return;
+    if (!viVoice) loadVietnameseVoice();
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(msg);
     u.lang = "vi-VN";
+    if (viVoice) {
+        u.voice = viVoice;
+    }
     u.rate = 0.95;
     window.speechSynthesis.speak(u);
 }
