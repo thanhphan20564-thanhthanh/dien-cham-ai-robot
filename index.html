@@ -1,229 +1,133 @@
-<script>
-document.write(decodeURIComponent(escape(atob(
-"PCFET0NUWVBFIGh0bWw+PGh0bWwgbGFuZz0idmk" +
-"iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9IlVURi04Ij" +
-"48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVud" +
-"D0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFs" +
-"LXNjYWxlPTEuMCwgbWF4aW11bS1zY2FsZT0xLjA" +
-"sIHVzZXItc2NhbGFibGU9bm8iPjx0aXRsZT5EaW" +
-"V1IFBob2kgRGllbiBDaGFtIEFJPC90aXRsZT48c" +
-"3R5bGU+Kntib3gtc2l6aW5nOmJvcmRlci1ib3g7" +
-"bWFyZ2luOjA7cGFkZGluZzowO2ZvbnQtZmFtaWx" +
-"5Oi1hcHBsZS1zeXN0ZW0sc2Fucy1zZXJpZn1ib2" +
-"R5e2JhY2tncm91bmQ6IzAyMDYxNztjb2xvcjojZ" +
-"jhmYWZjO3BhZGRpbmctYm90dG9tOjgwcHh9Lmhl" +
-"YWRlcntiYWNrZ3JvdW5kOiMwZjE3MmE7Ym9yZGV" +
-"yLWJvdHRvbToxcHggc29saWQgIzFlMjliODtwYW" +
-"RkaW5nOjEycHggMTZweDtkaXNwbGF5OmZsZXg7a" +
-"nVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47" +
-"YWxpZ24taXRlbXM6Y2VudGVyfS50aXRsZXtmb25" +
-"0LXNpemU6MTZweDtmb250LXdlaWdodDo4MDA7Y2" +
-"9sb3I6IzM0ZDM5OX0uYnRuLWF1ZGlve2JhY2tnc" +
-"m91bmQ6I2Q5NzcwNjtjb2xvcjojZmZmO2JvcmRl" +
-"cjpub25lO3BhZGRpbmc6OHB4IDE0cHg7Ym9yZGV" +
-"yLXJhZGl1czoyMHB4O2ZvbnQtc2l6ZToxMnB4O2" +
-"ZvbnQtd2VpZ2h0OjcwMH0uc3RhdHMtYmFye2Rpc" +
-"3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVt" +
-"bnM6cmVwZWF0KDMsMWZyKTtnYXA6OHB4O3BhZGR" +
-"pbmc6MTBweCAxMnB4O2JhY2tncm91bmQ6IzA5MG" +
-"QxNjtib3JkZXItYm90dG9tOjFweCBzb2xpZCAjM" +
-"WUyOWI4O3RleHQtYWxpZ246Y2VudGVyfS5zdGF0" +
-"LWJveHtiYWNrZ3JvdW5kOiMwZjE3MmE7Ym9yZGV" +
-"yOjFweCBzb2xpZCAjMWUyOWI4O3JvZGVyLXJhZG" +
-"l1czoxMHB4O3BhZGRpbmc6NnB4fS5zZWN0aW9ue" +
-"3BhZGRpbmc6MTJweH0uaGlkZGVue2Rpc3BsYXk6" +
-"bm9uZX0uYmVkcy1ncmlke2Rpc3BsYXk6Z3JpZDt" +
-"ncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KD" +
-"IsMWZyKTtnYXA6MTBweH0uYmVkLWNhcmR7YmFja" +
-"2dyb3VuZDojMGYxNzJhO2JvcmRlcjoxLjVweCBz" +
-"b2xpZCAjMWUyOWI4O2JvcmRlci1yYWRpdXM6MTZ" +
-"weDtwYWRkaW5nOjEycHg7ZGlzcGxheTpmbGV4O2" +
-"ZsZXgtZGlyZWN0aW9uOmNvbHVtbjtqdXN0aWZ5L" +
-"WNvbnRlbnQ6c3BhY2UtYmV0d2Vlbn0uYmVkLWNh" +
-"cmQuYWN0aXZle2JhY2tncm91bmQ6IzAyMmMyMjt" +
-"ib3JkZXItY29sb3I6IzEwYjk4MX0uYmVkLWNhcm" +
-"Qud2FybmluZ3tiYWNrZ3JvdW5kOiM0NTFhMDM7Y" +
-"m9yZGVyLWNvbG9yOiNmNTllMGJ9LmJlZC1jYXJk" +
-"LmZpbmlzaGVke2JhY2tncm91bmQ6IzRjMDUxOTt" +
-"ib3JkZXItY29sb3I6I2Y0M2Y1ZX0uYmVkLXRvcH" +
-"tkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50O" +
-"nNwYWNlLWJldHdlZW47Zm9udC1zaXplOjEycHg7" +
-"Zm9udC13ZWlnaHQ6ODAwfS5iYWRnZXtmb250LXN" +
-"pemU6MTBweDtwYWRkaW5nOjJweCA2cHg7Ym9yZG" +
-"VyLXJhZGl1czo2cHg7YmFja2dyb3VuZDojMWUyO" +
-"WI4O2NvbG9yOiNjYmQ1ZTF9LnRpbWVye2ZvbnQt" +
-"c2l6ZToyNnB4O2ZvbnQtd2VpZ2h0OjkwMDt0ZXh" +
-"0LWFsaWduOmNlbnRlcjttYXJnaW46OHB4IDB9Ln" +
-"B0LWluZm97Zm9udC1zaXplOjExcHg7dGV4dC1hb" +
-"GlnbjpjZW50ZXI7Y29sb3I6I2NiZDVlMTttaW4t" +
-"aGVpZ2h0OjI4cHh9LmJ0bnt3aWR0aDoxMDAlO2J" +
-"vcmRlcjpub25lO2JvcmRlci1yYWRpdXM6MTBweD" +
-"twYWRkaW5nOjEwcHg7Zm9udC1zaXplOjEycHg7Z" +
-"m9udC13ZWlnaHQ6NzAwO2NvbG9yOiNmZmY7bWFy" +
-"Z2luLXRvcDo4cHh9LmJ0bi1ncmVlbntiYWNrZ3J" +
-"vdW5kOiMwNTk2Njl9LmJ0bi1ncmF5e2JhY2tncm" +
-"91bmQ6IzMzNDE1NX0uYnRuLWFtYmVye2JhY2tnc" +
-"m91bmQ6I2Q5NzcwNn0uYnRuLXJlZHtiYWNrZ3Jv" +
-"dW5kOiNlMTFkNDh9LmJ0bi1ibHVle2JhY2tncm9" +
-"1bmQ6IzAyODRjN30uY2FyZC1ib3h7YmFja2dyb3" +
-"VuZDojMGYxNzJhO2JvcmRlcjoxcHggc29saWQgI" +
-"zFlMjliODtib3JkZXItcmFkaXVzOjE2cHg7cGFk" +
-"ZGluZzoxNHB4O21hcmdpbi1ib3R0b206MTJweH1" +
-"pbnB1dFt0eXBlPSJ0ZXh0Il0sc2VsZWN0e3dpZH" +
-"RoOjEwMCU7YmFja2dyb3VuZDojMDIwNjE3O2Jvc" +
-"mRlcjoxcHggc29saWQgIzMzNDE1NTtjb2xvcjoj" +
-"ZmZmO3BhZGRpbmc6MTBweDtib3JkZXItcmFkaXV" +
-"zOjEwcHg7Zm9udC1zaXplOjE2cHg7bWFyZ2luLX" +
-"RvcDo4cHh9LmJvdHRvbS1uYXZ7cG9zaXRpb246Z" +
-"ml4ZWQ7Ym90dG9tOjA7bGVmdDowO3JpZ2h0OjA7" +
-"YmFja2dyb3VuZDojMGYxNzJhO2JvcmRlci10b3A" +
-"6MXB4IHNvbGlkICMxZTI5Yjg7ZGlzcGxheTpncm" +
-"lkO2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlY" +
-"XQoNCwxZnIpO3BhZGRpbmc6OHB4IDA7ei1pbmRl" +
-"eDo0MH0ubmF2LWJ0bntiYWNrZ3JvdW5kOm5vbmU" +
-"7Ym9yZGVyOm5vbmU7Y29sb3I6Izk0YTNiODtkaX" +
-"NwbGF5OmZsZXg7ZmxleC1kaXJlY3Rpb246Y29sd" +
-"W1uO2FsaWduLWl0ZW1zOmNlbnRlcjtmb250LXNp" +
-"emU6MTBweH0ubmF2LWJ0bi5hY3RpdmV7Y29sb3I" +
-"6IzM0ZDM5OTtmb250LXdlaWdodDo3MDB9Y2Fudm" +
-"Fze3dpZHRoOjEwMCU7aGVpZ2h0OmF1dG87YmFja" +
-"2dyb3VuZDojMDIwNjE3O2JvcmRlcjoxcHggc29s" +
-"aWQgIzFlMjliODtib3JkZXItcmFkaXVzOjEycHg" +
-"7ZGlzcGxheTpibG9ja308L3N0eWxlPjwvaGVhZD" +
-"48Ym9keT48ZGl2IGNsYXNzPSJoZWFkZXIiPjxk" +
-"aXY+PGRpdiBjbGFzcz0idGl0bGUiPkRJRVUgUEh" +
-"PSSAERJRU4gQ0hBTSBBSTwvZGl2PjxkaXYgc3R5" +
-"bGU9ImZvbnQtc2l6ZToxMXB4O2NvbG9yOiM5NGE" +
-"zYjgiPkdpdW9uZyBUaG9uZyBNaW5oICYgUm9ib3" +
-"QgTGlEQVI8L2Rpdj48L2Rpdj48YnV0dG9uIGlkP" +
-"SJhdWRpb0J0biIgY2xhc3M9ImJ0bi1hdWRpbyIg" +
-"b25jbGljaz0iZW5hYmxlQXVkaW8oKSI+QmF0IEx" +
-"vYTwvYnV0dG9uPjwvZGl2PjxkaXYgY2xhc3M9In" +
-"N0YXRzLWJhciI+PGRpdiBjbGFzcz0ic3RhdC1ib" +
-"3giPjxkaXYgc3R5bGU9ImZvbnQtc2l6ZToxMHB4" +
-"O2NvbG9yOiM5NGEzYjgiPkNhIHhvbmc8L2Rpdj4" +
-"8ZGl2IGlkPSJzdGF0RG9uZSIgc3R5bGU9ImZvbn" +
-"Qtc2l6ZToxNHB4O2ZvbnQtd2VpZ2h0OjgwMCI+M" +
-"CBjYTwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9InN0" +
-"YXQtYm94Ij48ZGl2IHN0eWxlPSJmb250LXNpemU" +
-"6MTBweDtjb2xvcjojOTRhM2I4Ij5UaWV0IGtpZW" +
-"08L2Rpdj48ZGl2IGlkPSJzdGF0U2F2ZWQiIHN0e" +
-"WxlPSJmb250LXNpemU6MTRweDtmb250LXdlaWdo" +
-"dDo4MDA7Y29sb3I6IzM0ZDM5OSI+MCBwaHV0PC9" +
-"kaXY+PC9kaXY+PGRpdiBjbGFzcz0ic3RhdC1ib3" +
-"giPjxkaXYgc3R5bGU9ImZvbnQtc2l6ZToxMHB4O" +
-"2NvbG9yOiM5NGEzYjgiPlJvYm90IEFHVjwvZGl2" +
-"PjxkaXYgaWQ9InJvYm90QmFkZ2UiIHN0eWxlPSJ" +
-"mb250LXNpemU6MTJweDtmb250LXdlaWdodDo4MD" +
-"A7Y29sb3I6IzM4YmRmOCI+VGFpIHRyYW08L2Rpd" +
-"j48L2Rpdj48L2Rpdj48ZGl2IGlkPSJ0YWItYmVk" +
-"cyIgY2xhc3M9InNlY3Rpb24iPjxkaXYgc3R5bGU" +
-"9ImRpc3BsYXk6ZmxleDtqdXN0aWZ5LWNvbnRlb" +
-"nQ6c3BhY2UtYmV0d2VlbjttYXJnaW4tYm90dG9t" +
-"OjEwcHgiPjxzcGFuIHN0eWxlPSJmb250LXNpemU" +
-"6MTJweDtmb250LXdlaWdodDo3MDA7Y29sb3I6I2" +
-"NiZDVlMSI+MTAgR0lVT05HIERJRU4gQ0hBTTwvc" +
-"3Bhbj48bGFiZWwgc3R5bGU9ImZvbnQtc2l6ZTox" +
-"MXB4O2NvbG9yOiNmYmJmMjQiPjxpbnB1dCBpZD0" +
-"iZmFzdE1vZGUiIHR5cGU9ImNoZWNrYm94IiBjaG" +
-"Vja2VkPiBEZW1vIDEyM3M8L2xhYmVsPjwvZGl2P" +
-"jxkaXYgaWQ9ImJlZHNHcmlkIiBjbGFzcz0iYmVk" +
-"cy1ncmlkIj48L2Rpdj48L2Rpdj48ZGl2IGlkPSJ" +
-"0YWItbWFwIiBjbGFzcz0ic2VjdGlvbiBoaWRkZW" +
-"4iPjxkaXYgY2xhc3M9ImNhcmQtYm94Ij48ZGl2I" +
-"HN0eWxlPSJkaXNwbGF5OmZsZXg7anVzdGlmeS1j" +
-"b250ZW50OnNwYWNlLWJldHdlZW47bWFyZ2luLWJ" +
-"vdHRvbTo4cHgiPjxzcGFuIHN0eWxlPSJmb250LX" +
-"NpemU6MTJweDtmb250LXdlaWdodDo3MDA7Y29sb" +
-"3I6IzM4YmRmOCI+QkFOIERPIExpREFSIDJEICgx" +
-"ME0yKTwvc3Bhbj48c3BhbiBpZD0ibWFwU3RhdHV" +
-"zIiBjbGFzcz0iYmFkZ2UiIHN0eWxlPSJjb2xvcj" +
-"ojMzhiZGY4Ij5UYWkgdHJhbTwvc3Bhbj48L2Rpd" +
-"j48Y2FudmFzIGlkPSJjbGluaWNDYW52YXMiIHdp" +
-"ZHRoPSIzNjAiIGhlaWdodD0iNDIwIj48L2NhbnZ" +
-"hcz48ZGl2IHN0eWxlPSJkaXNwbGF5OmdyaWQ7Z3" +
-"JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmciAxZnI7Z" +
-"2FwOjhweDttYXJnaW4tdG9wOjEwcHgiPjxidXR0" +
-"b24gY2xhc3M9ImJ0biBidG4tYmx1ZSIgc3R5bGU" +
-"9Im1hcmdpbjowIiBvbmNsaWNrPSJtb3ZlUm9ib3" +
-"RUbyhNYXRoLmZsb29yKE1hdGgucmFuZG9tKCkqM" +
-"TApKzEpIj5HaWFvIEtoYXkgTmdhdSBOaGllbTwv" +
-"YnV0dG9uPjxidXR0b24gY2xhc3M9ImJ0biBidG4" +
-"tZ3JheSIgc3R5bGU9Im1hcmdpbjowIiBvbmNsaW" +
-"NrPSJtb3ZlUm9ib3REb2NrKCkiPlZlIFRyYW0gU" +
-"2FjPC9idXR0b24+PC9kaXY+PC9kaXY+PC9kaXY+" +
-"PGRpdiBpZD0idGFiLXF1ZXVlIiBjbGFzcz0ic2V" +
-"jdGlvbiBoaWRkZW4iPjxkaXYgY2xhc3M9ImNhcm" +
-"QtYm94Ij48ZGl2IHN0eWxlPSJmb250LXNpemU6M" +
-"TNweDtmb250LXdlaWdodDo3MDA7Y29sb3I6IzM4" +
-"YmRmOCI+Q0FQIFNPIEJFTkggTkhBTiBNT0k8L2R" +
-"pdj48aW5wdXQgaWQ9InB0TmFtZSIgdHlwZT0idG" +
-"V4dCIgcGxhY2Vob2xkZXI9Ik5oYXAgaG8gdGVuI" +
-"GJlbmggbmhhbi4uLiI+PHNlbGVjdCBpZD0icHRQ" +
-"cm90byI+PG9wdGlvbiB2YWx1ZT0iRGF1IHZhaSB" +
-"nYXkgKDEwIGtpbSkiPkRhdSB2YWkgZ2F5ICgxMC" +
-"BraW0pPC9vcHRpb24+PG9wdGlvbiB2YWx1ZT0iV" +
-"GhhbiBraW5oIHRvYSAoMTQga2ltKSI+VGhhbiBr" +
-"aW5oIHRvYSAoMTQga2ltKTwvb3B0aW9uPjxvcHR" +
-"pb24gdmFsdWU9IkxpZXQgZGF5IFZJSSAoOCBraW" +
-"0pIj5MaWV0IGRheSBWSUkgKDgga2ltKTwvb3B0a" +
-"W9uPjwvc2VsZWN0PjxidXR0b24gY2xhc3M9ImJ0" +
-"biBidG4tYmx1ZSIgb25jbGljaz0iYWRkUGF0aWV" +
-"udCgpIj4rIER1YSBWYW8gSGFuZyBEb2k8L2J1dH" +
-"Rvbj48L2Rpdj48ZGl2IGlkPSJxdWV1ZVRleHQiI" +
-"HN0eWxlPSJmb250LXNpemU6MTJweDtjb2xvcjoj" +
-"Y2JkNWUxO2xpbmUtaGVpZ2h0OjEuODtiYWNrZ3J" +
-"vdW5kOiMwZjE3MmE7cGFkZGluZzoxMnB4O2Jvcm" +
-"Rlci1yYWRpdXM6MTJweDt3aGl0ZS1zcGFjZTpwc" +
-"mUtbGluZSI+PC9kaXY+PC9kaXY+PGRpdiBpZD0i" +
-"dGFiLXJlcG9ydCIgY2xhc3M9InNlY3Rpb24gaGl" +
-"kZGVuIj48ZGl2IGNsYXNzPSJjYXJkLWJveCI+PG" +
-"RpdiBzdHlsZT0iZm9udC1zaXplOjEzcHg7Zm9ud" +
-"C13ZWlnaHQ6NzAwO2NvbG9yOiMzNGQzOTkiPkJB" +
-"TyBDQU8gSElFVSBRVUEgQ1VPSSBOR0FZPC9kaXY" +
-"+PGRpdiBpZD0icmVwb3J0U3VtbWFyeSIgc3R5bG" +
-"U9ImZvbnQtc2l6ZToxMnB4O2xpbmUtaGVpZ2h0O" +
-"jEuODttYXJnaW46MTBweCAwO3doaXRlLXNwYWNl" +
-"OnByZS1saW5lIj48L2Rpdj48YnV0dG9uIGNsYXN" +
-"zPSJidG4gYnRuLWJsdWUiIG9uY2xpY2s9ImNvcH" +
-"laYWxvUmVwb3J0KCkiPkNvcHkgQmFvIENhbyBHd" +
-"WkgWmFsbzwvYnV0dG9uPjwvZGl2PjwvZGl2Pjxk" +
-"aXYgY2xhc3M9ImJvdHRvbS1uYXYiPjxidXR0b24" +
-"gaWQ9Im5hdi1iZWRzIiBjbGFzcz0ibmF2LWJ0bi" +
-"BhY3RpdmUiIG9uY2xpY2s9InNob3dUYWIoJ2JlZ" +
-"HMnKSI+MTAgR2l1b25nPC9idXR0b24+PGJ1dHRv" +
-"biBpZD0ibmF2LW1hcCIgY2xhc3M9Im5hdi1idG4" +
-"iIG9uY2xpY2s9InNob3dUYWIoJ21hcCcpIj5CYW" +
-"4gRG8gWGU8L2J1dHRvbj48YnV0dG9uIGlkPSJuY" +
-"XYtcXVldWUiIGNsYXNzPSJuYXYtYnRuIiBvbmNs" +
-"aWNrPSJzaG93VGFiKCdxZnVldWUnKSI+Q2FwIFN" +
-"vPC9idXR0b24+PGJ1dHRvbiBpZD0ibmF2LXJlcG" +
-"9ydCIgY2xhc3M9Im5hdi1idG4iIG9uY2xpY2s9I" +
-"nNob3dUYWIoJ3JlcG9ydCcpIj5CYW8gQ2FvPC9i" +
-"dXR0b24+PC9kaXY+PHNjcmlwdD52YXIgYXVkaW9" +
-"Pbj1mYWxzZSxkb25lQ291bnQ9MCxzYXZlZE1pbj" +
-"0wLG5leHRUaWNrZXQ9NCxxdWV1ZT1bIkJOLTAwM" +
-"TogTmd1eWVuIFZhbiBBbiAoVmFpIGdheSAxMCBr" +
-"aW0pIiwiQk4tMDAyOiBUcmFuIFRoaSBCaW5oICh" +
-"UaGFuIGtpbmggdG9hIDE0IGtpbSkiLCJCTi0wMD" +
-"M6IExlIE1pbmggeWNoYXUgKExpZXQgVklJIDgga" +
-"2ltKSJdLGJlZFN0YXRlPXt9O2Zvcih2YXIgaT0x" +
-"O2k8PTEwO2krKyl7YmVkU3RhdGVbaV09e3N0YXR" +
-"1czoiRU1QVFkiLHNlYzowLHBhdGllbnQ6IiIsd2" +
-"FybmVkOmZhbHNlfX1mdW5jdGlvbiBidWlsZEJlZ" +
-"HMoKXt2YXIgZz1kb2N1bWVudC5nZXRFbGVtZW50" +
-"QnlJZCgiYmVkc0dyaWQiKTtnLmlubmVySFRNTD0" +
-"iIjtmb3IodmFyIGk9MTtpPD0xMDtpKyspe3Zhci" +
-"BjPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImRpdi" +
-"IpO2MuaWQ9ImNhcmQtIitpO2MuY2xhc3NOYW1lP" +
-"SJiZWQtY2FyZCI7Yy5pbm5lckhUTUw9JzxkaXYg" +
-"Y2xhc3M9ImJlZC10b3AiPjxzcGFuPkdJVU9ORyA" +
-"nK2krJzwvc3Bhbj48c3BhbiBpZD0idGFnLScr" +
-"aSsnIiBjbGFzcz0iYmFkZ2UiPlRyb25nPC9zcGF" +
-"uPjwvZGl2PjxkaXYgaWQ9InRpbWUtJytpKyciIG" +
-"NsYXNzPSJ0aW1lciI+LS06LS08L2Rpdj48ZGl2I" +
-"GlkPSJpbmZvLScraSsnIiBjbGFzcz0icHQtaW5m" +
-"byI+U2FuIHNhbmcgZG9uIEJOPC9kaXY+PGJ1dHR" +
-"vbiBpZD0iYnRuLScraSsnIiBjbGFzcz0iYnRuIG" +
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Điều Phối Điện Châm AI & Robot</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: #020617; color: #f8fafc; padding-top: env(safe-area-inset-top); padding-bottom: calc(env(safe-area-inset-bottom) + 75px); user-select: none; }
+        .header { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; }
+        .title { font-size: 16px; font-weight: 800; color: #34d399; }
+        .subtitle { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+        .btn-audio { background: #d97706; color: #fff; border: none; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px; background: #090d16; border-bottom: 1px solid #1e293b; text-align: center; }
+        .stat-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 6px; }
+        .stat-label { font-size: 10px; color: #94a3b8; }
+        .stat-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+        .section { padding: 12px; }
+        .hidden { display: none !important; }
+        .beds-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .bed-card { background: #0f172a; border: 1.5px solid #1e293b; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+        .bed-card.active { background: #022c22; border-color: #10b981; }
+        .bed-card.warning { background: #451a03; border-color: #f59e0b; animation: pulse 1.2s infinite; }
+        .bed-card.finished { background: #4c0519; border-color: #f43f5e; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+        .timer { font-size: 26px; font-weight: 900; margin: 8px 0; font-variant-numeric: tabular-nums; }
+        .btn { width: 100%; border: none; border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 700; color: #fff; margin-top: 8px; background: #059669; cursor: pointer; }
+        .btn-amber { background: #d97706; }
+        .btn-red { background: #e11d48; }
+        .btn-gray { background: #334155; }
+        .btn-blue { background: #0284c7; }
+        .card-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+        input[type="text"], select { width: 100%; background: #020617; border: 1px solid #334155; color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 16px; margin-top: 8px; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0; padding-bottom: calc(env(safe-area-inset-bottom) + 8px); z-index: 40; }
+        .nav-btn { background: none; border: none; color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .nav-btn.active { color: #34d399; }
+        canvas { width: 100%; height: auto; background: #020617; border: 1px solid #1e293b; border-radius: 12px; display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- Header cố định -->
+    <div class="header">
+        <div>
+            <div class="title">ĐIỀU PHỐI ĐIỆN CHÂM AI</div>
+            <div class="subtitle">Giường Thông Minh & Robot LiDAR</div>
+        </div>
+        <button id="audioBtn" class="btn-audio" onclick="enableAudio()">🔊 Bật Loa</button>
+    </div>
+
+    <!-- Thanh thống kê nhanh -->
+    <div class="stats-bar">
+        <div class="stat-box">
+            <div class="stat-label">Ca xong</div>
+            <div id="statDone" class="stat-val">0 ca</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Tiết kiệm</div>
+            <div id="statSaved" class="stat-val" style="color:#34d399">0 phút</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Robot AGV</div>
+            <div id="robotBadge" class="stat-val" style="color:#38bdf8;font-size:12px">Tại trạm</div>
+        </div>
+    </div>
+
+    <!-- TAB 1: DANH SÁCH 10 GIƯỜNG -->
+    <div id="tab-beds" class="section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px">
+            <strong style="color:#cbd5e1">10 GIƯỜNG ĐIỆN CHÂM</strong>
+            <label style="color:#fbbf24;display:flex;align-items:center;gap:4px">
+                <input id="fastMode" type="checkbox" checked> Demo nhanh (123s)
+            </label>
+        </div>
+        <!-- Tệp app.js sẽ tự động vẽ 10 thẻ giường vào đây -->
+        <div id="bedsGrid" class="beds-grid"></div>
+    </div>
+
+    <!-- TAB 2: BẢN ĐỒ 2D XE TỰ HÀNH -->
+    <div id="tab-map" class="section hidden">
+        <div class="card-box">
+            <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:8px">BẢN ĐỒ LIDAR 2D (PHÒNG 10M²)</div>
+            <canvas id="clinicCanvas" width="360" height="420"></canvas>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+                <button class="btn btn-blue" style="margin:0" onclick="moveRobotTo(Math.floor(Math.random()*10)+1)">🤖 Giao Khay Thử</button>
+                <button class="btn btn-gray" style="margin:0" onclick="moveRobotDock()">🔋 Về Trạm Sạc</button>
+            </div>
+            <p style="font-size:11px;color:#94a3b8;margin-top:8px">
+                * Xe tự hành (chấm xanh) tự động phanh khi gặp người đi lại (chấm đỏ) trong hành lang 0.9m.
+            </p>
+        </div>
+    </div>
+
+    <!-- TAB 3: QUẦY CẤP SỐ -->
+    <div id="tab-queue" class="section hidden">
+        <div class="card-box">
+            <div style="font-size:13px;font-weight:700;color:#38bdf8">CẤP SỐ BỆNH NHÂN MỚI</div>
+            <input id="ptName" type="text" placeholder="Nhập họ tên bệnh nhân...">
+            <select id="ptProto">
+                <option value="Đau vai gáy (10 kim)">Đau vai gáy — Khay 10 kim</option>
+                <option value="Thần kinh tọa (14 kim)">Thần kinh tọa — Khay 14 kim</option>
+                <option value="Liệt dây VII (8 kim)">Liệt dây VII — Khay 8 kim</option>
+            </select>
+            <button class="btn btn-blue" onclick="addPatient()">+ Đưa Vào Hàng Đợi</button>
+        </div>
+        <div id="queueText" style="background:#0f172a;border:1px solid #1e293b;padding:12px;border-radius:12px;font-size:13px;line-height:1.8;white-space:pre-line"></div>
+    </div>
+
+    <!-- TAB 4: BÁO CÁO ZALO -->
+    <div id="tab-report" class="section hidden">
+        <div class="card-box">
+            <div style="font-size:13px;font-weight:700;color:#34d399;margin-bottom:8px">BÁO CÁO HIỆU QUẢ CUỐI NGÀY</div>
+            <div id="reportSummary" style="background:#020617;border:1px solid #1e293b;padding:12px;border-radius:12px;font-size:13px;line-height:1.8;white-space:pre-line"></div>
+            <button class="btn btn-blue" onclick="copyZaloReport()">📤 Copy Báo Cáo Gửi Zalo</button>
+        </div>
+    </div>
+
+    <!-- Thanh điều hướng dưới đáy -->
+    <div class="bottom-nav">
+        <button id="nav-beds" class="nav-btn active" onclick="showTab('beds')">🛏️ 10 Giường</button>
+        <button id="nav-map" class="nav-btn" onclick="showTab('map')">🤖 Bản Đồ</button>
+        <button id="nav-queue" class="nav-btn" onclick="showTab('queue')">📋 Cấp Số</button>
+        <button id="nav-report" class="nav-btn" onclick="showTab('report')">📊 Báo Cáo</button>
+    </div>
+
+    <!-- Gọi tệp xử lý logic tách biệt -->
+    <script src="app.js"></script>
+</body>
+</html>
 
 
