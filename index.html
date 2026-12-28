@@ -4,48 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Trợ Lý Điện Châm AI & Robot</title>
+    <title>Điều Phối Điện Châm AI & Robot</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: #020617; color: #f8fafc; padding-top: env(safe-area-inset-top); padding-bottom: calc(env(safe-area-inset-bottom) + 75px); user-select: none; }
-        .header { position: sticky; top: 0; z-index: 30; background: #0f172a; border-bottom: 1px solid #1e293b; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background: #020617; color: #f8fafc; padding-bottom: 80px; }
+        .header { background: #0f172a; border-bottom: 1px solid #1e293b; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; }
         .title { font-size: 16px; font-weight: 800; color: #34d399; }
-        .subtitle { font-size: 11px; color: #94a3b8; margin-top: 2px; }
-        .btn-audio { background: #d97706; color: #fff; border: none; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
-        .btn-audio.on { background: #059669; }
+        .btn-audio { background: #d97706; color: #fff; border: none; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; }
         .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px; background: #090d16; border-bottom: 1px solid #1e293b; text-align: center; }
         .stat-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 6px; }
         .stat-label { font-size: 10px; color: #94a3b8; }
         .stat-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
         .section { padding: 12px; }
-        .hidden { display: none !important; }
-        .row-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .hidden { display: none; }
         .beds-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .bed-card { background: #0f172a; border: 1.5px solid #1e293b; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; min-height: 155px; }
+        .bed-card { background: #0f172a; border: 1.5px solid #1e293b; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
         .bed-card.active { background: #022c22; border-color: #10b981; }
-        .bed-card.warning { background: #451a03; border-color: #f59e0b; animation: pulse 1.2s infinite; }
+        .bed-card.warning { background: #451a03; border-color: #f59e0b; }
         .bed-card.finished { background: #4c0519; border-color: #f43f5e; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
-        .bed-top { display: flex; justify-content: space-between; align-items: center; }
-        .bed-name { font-size: 12px; font-weight: 800; }
-        .badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #1e293b; color: #cbd5e1; font-weight: 700; }
-        .timer { font-size: 26px; font-weight: 900; text-align: center; margin: 8px 0; font-variant-numeric: tabular-nums; }
+        .bed-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; }
+        .badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #1e293b; color: #cbd5e1; }
+        .timer { font-size: 26px; font-weight: 900; text-align: center; margin: 8px 0; }
         .pt-info { font-size: 11px; text-align: center; color: #cbd5e1; min-height: 28px; }
-        .btn { width: 100%; border: none; border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 700; color: #fff; cursor: pointer; margin-top: 8px; }
+        .btn { width: 100%; border: none; border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 700; color: #fff; margin-top: 8px; }
         .btn-green { background: #059669; }
         .btn-gray { background: #334155; }
         .btn-amber { background: #d97706; }
         .btn-red { background: #e11d48; }
         .btn-blue { background: #0284c7; }
         .card-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-        input[type="text"], select { width: 100%; background: #020617; border: 1px solid #334155; color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 16px; margin-top: 8px; }
-        .queue-item { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .queue-item.first { border-color: #0ea5e9; }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom); z-index: 40; }
-        .nav-btn { background: none; border: none; color: #94a3b8; padding: 8px 0; display: flex; flex-direction: column; align-items: center; font-size: 10px; cursor: pointer; }
+        input[type="text"], select { width: 100%; background: #020617; border: 1px solid #334155; color: #fff; padding: 10px; border-radius: 10px; font-size: 16px; margin-top: 8px; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0; z-index: 40; }
+        .nav-btn { background: none; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; font-size: 10px; }
         .nav-btn.active { color: #34d399; font-weight: 700; }
-        .nav-icon { font-size: 18px; margin-bottom: 2px; }
         canvas { width: 100%; height: auto; background: #020617; border: 1px solid #1e293b; border-radius: 12px; display: block; }
     </style>
 </head>
@@ -54,52 +45,49 @@
     <div class="header">
         <div>
             <div class="title">ĐIỀU PHỐI ĐIỆN CHÂM AI</div>
-            <div class="subtitle">Giường Thông Minh & Robot LiDAR</div>
+            <div style="font-size:11px;color:#94a3b8">Giường Thông Minh & Robot LiDAR</div>
         </div>
-        <button id="audioBtn" class="btn-audio" onclick="toggleAudio()">🔊 Bật Loa</button>
+        <button id="audioBtn" class="btn-audio" onclick="enableAudio()">🔊 Bật Loa</button>
     </div>
 
     <div class="stats-bar">
-        <div class="stat-box">
-            <div class="stat-label">Ca xong hôm nay</div>
-            <div id="statDone" class="stat-val">0 ca</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-label">Tiết kiệm</div>
-            <div id="statSaved" class="stat-val" style="color:#34d399">0 phút</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-label">Robot AGV</div>
-            <div id="robotStateBadge" class="stat-val" style="color:#38bdf8;font-size:12px">Tại trạm sạc</div>
-        </div>
+        <div class="stat-box"><div class="stat-label">Ca xong</div><div id="statDone" class="stat-val">0 ca</div></div>
+        <div class="stat-box"><div class="stat-label">Tiết kiệm</div><div id="statSaved" class="stat-val" style="color:#34d399">0 phút</div></div>
+        <div class="stat-box"><div class="stat-label">Robot AGV</div><div id="robotBadge" class="stat-val" style="color:#38bdf8;font-size:12px">Tại trạm</div></div>
     </div>
 
-    <!-- TAB 1: 10 GIƯỜNG -->
+    <!-- TAB 1: 10 GIƯỜNG HIỂN THỊ SẴN -->
     <div id="tab-beds" class="section">
-        <div class="row-between">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
             <span style="font-size:12px;font-weight:700;color:#cbd5e1">10 GIƯỜNG ĐIỆN CHÂM</span>
-            <label style="font-size:11px;color:#fbbf24;display:flex;align-items:center;gap:5px">
-                <input id="fastDemoToggle" type="checkbox" checked> Demo nhanh (123s)
-            </label>
+            <label style="font-size:11px;color:#fbbf24"><input id="fastMode" type="checkbox" checked> Demo nhanh (123s)</label>
         </div>
-        <div id="bedsContainer" class="beds-grid"></div>
+        <div class="beds-grid">
+            <div id="card-1" class="bed-card"><div class="bed-top"><span>GIƯỜNG 1</span><span id="tag-1" class="badge">Trống</span></div><div id="time-1" class="timer">--:--</div><div id="info-1" class="pt-info">Sẵn sàng đón BN</div><button id="btn-1" class="btn btn-green" onclick="handleBed(1)">Nhận BN</button></div>
+            <div id="card-2" class="bed-card"><div class="bed-top"><span>GIƯỜNG 2</span><span id="tag-2" class="badge">Trống</span></div><div id="time-2" class="timer">--:--</div><div id="info-2" class="pt-info">Sẵn sàng đón BN</div><button id="btn-2" class="btn btn-green" onclick="handleBed(2)">Nhận BN</button></div>
+            <div id="card-3" class="bed-card"><div class="bed-top"><span>GIƯỜNG 3</span><span id="tag-3" class="badge">Trống</span></div><div id="time-3" class="timer">--:--</div><div id="info-3" class="pt-info">Sẵn sàng đón BN</div><button id="btn-3" class="btn btn-green" onclick="handleBed(3)">Nhận BN</button></div>
+            <div id="card-4" class="bed-card"><div class="bed-top"><span>GIƯỜNG 4</span><span id="tag-4" class="badge">Trống</span></div><div id="time-4" class="timer">--:--</div><div id="info-4" class="pt-info">Sẵn sàng đón BN</div><button id="btn-4" class="btn btn-green" onclick="handleBed(4)">Nhận BN</button></div>
+            <div id="card-5" class="bed-card"><div class="bed-top"><span>GIƯỜNG 5</span><span id="tag-5" class="badge">Trống</span></div><div id="time-5" class="timer">--:--</div><div id="info-5" class="pt-info">Sẵn sàng đón BN</div><button id="btn-5" class="btn btn-green" onclick="handleBed(5)">Nhận BN</button></div>
+            <div id="card-6" class="bed-card"><div class="bed-top"><span>GIƯỜNG 6</span><span id="tag-6" class="badge">Trống</span></div><div id="time-6" class="timer">--:--</div><div id="info-6" class="pt-info">Sẵn sàng đón BN</div><button id="btn-6" class="btn btn-green" onclick="handleBed(6)">Nhận BN</button></div>
+            <div id="card-7" class="bed-card"><div class="bed-top"><span>GIƯỜNG 7</span><span id="tag-7" class="badge">Trống</span></div><div id="time-7" class="timer">--:--</div><div id="info-7" class="pt-info">Sẵn sàng đón BN</div><button id="btn-7" class="btn btn-green" onclick="handleBed(7)">Nhận BN</button></div>
+            <div id="card-8" class="bed-card"><div class="bed-top"><span>GIƯỜNG 8</span><span id="tag-8" class="badge">Trống</span></div><div id="time-8" class="timer">--:--</div><div id="info-8" class="pt-info">Sẵn sàng đón BN</div><button id="btn-8" class="btn btn-green" onclick="handleBed(8)">Nhận BN</button></div>
+            <div id="card-9" class="bed-card"><div class="bed-top"><span>GIƯỜNG 9</span><span id="tag-9" class="badge">Trống</span></div><div id="time-9" class="timer">--:--</div><div id="info-9" class="pt-info">Sẵn sàng đón BN</div><button id="btn-9" class="btn btn-green" onclick="handleBed(9)">Nhận BN</button></div>
+            <div id="card-10" class="bed-card"><div class="bed-top"><span>GIƯỜNG 10</span><span id="tag-10" class="badge">Trống</span></div><div id="time-10" class="timer">--:--</div><div id="info-10" class="pt-info">Sẵn sàng đón BN</div><button id="btn-10" class="btn btn-green" onclick="handleBed(10)">Nhận BN</button></div>
+        </div>
     </div>
 
-    <!-- TAB 2: BẢN ĐỒ 2D -->
+    <!-- TAB 2: BẢN ĐỒ XE TỰ HÀNH -->
     <div id="tab-map" class="section hidden">
         <div class="card-box">
-            <div class="row-between">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
                 <span style="font-size:12px;font-weight:700;color:#38bdf8">BẢN ĐỒ LIDAR 2D (10M²)</span>
-                <span id="mapActionLabel" class="badge" style="color:#38bdf8">Tại trạm sạc</span>
+                <span id="mapStatus" class="badge" style="color:#38bdf8">Tại trạm sạc</span>
             </div>
             <canvas id="clinicCanvas" width="360" height="420"></canvas>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-                <button class="btn btn-blue" style="margin:0" onclick="testRandomDelivery()">🤖 Giao Khay Ngẫu Nhiên</button>
-                <button class="btn btn-gray" style="margin:0" onclick="returnRobotToDock()">🔋 Về Trạm Sạc</button>
+                <button class="btn btn-blue" style="margin:0" onclick="moveRobotTo(Math.floor(Math.random()*10)+1)">🤖 Giao Khay Ngẫu Nhiên</button>
+                <button class="btn btn-gray" style="margin:0" onclick="moveRobotDock()">🔋 Về Trạm Sạc</button>
             </div>
-            <p style="font-size:11px;color:#94a3b8;margin-top:8px">
-                * Xe tự hành LiDAR (chấm xanh) tự động phanh khi gặp người đi lại (chấm đỏ) trong lối đi 0.9m.
-            </p>
         </div>
     </div>
 
@@ -107,42 +95,18 @@
     <div id="tab-queue" class="section hidden">
         <div class="card-box">
             <div style="font-size:13px;font-weight:700;color:#38bdf8">CẤP SỐ BỆNH NHÂN MỚI</div>
-            <input id="inputName" type="text" placeholder="Nhập họ tên bệnh nhân...">
-            <select id="inputProtocol">
+            <input id="ptName" type="text" placeholder="Nhập họ tên bệnh nhân...">
+            <select id="ptProto">
                 <option value="Đau vai gáy (10 kim)">Đau vai gáy — Khay 10 kim</option>
                 <option value="Thần kinh tọa (14 kim)">Thần kinh tọa — Khay 14 kim</option>
-                <option value="Thoái hóa cột sống (12 kim)">Thoái hóa cột sống — Khay 12 kim</option>
                 <option value="Liệt dây VII (8 kim)">Liệt dây VII — Khay 8 kim</option>
             </select>
             <button class="btn btn-blue" onclick="addPatient()">+ Đưa Vào Hàng Đợi</button>
         </div>
-        <div style="font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px">DANH SÁCH CHỜ (<span id="queueTotal">0</span>)</div>
-        <div id="queueContainer"></div>
+        <div id="queueText" style="font-size:12px;color:#cbd5e1;line-height:1.8;background:#0f172a;padding:12px;border-radius:12px"></div>
     </div>
 
-    <!-- TAB 4: BÁO CÁO & HUYỆT ĐẠO -->
+    <!-- TAB 4: BÁO CÁO ZALO -->
     <div id="tab-report" class="section hidden">
-        <div class="card-box" style="border-color:#065f46">
-            <div class="row-between">
-                <span style="font-size:13px;font-weight:700;color:#34d399">BÁO CÁO CUỐI NGÀY</span>
-                <button onclick="resetDailyData()" style="background:none;border:none;color:#fb7185;font-size:11px;text-decoration:underline">Xóa dữ liệu</button>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-                <div class="stat-box"><div class="stat-label">Ca hoàn thành</div><div id="repDone" class="stat-val">0 ca</div></div>
-                <div class="stat-box"><div class="stat-label">Doanh thu dự kiến</div><div id="repRevenue" class="stat-val" style="color:#34d399">0 đ</div></div>
-                <div class="stat-box"><div class="stat-label">Thời gian tiết kiệm</div><div id="repSaved" class="stat-val" style="color:#38bdf8">0 phút</div></div>
-                <div class="stat-box"><div class="stat-label">Tăng công suất</div><div id="repExtra" class="stat-val" style="color:#fbbf24">+0 ca</div></div>
-            </div>
-            <button class="btn btn-blue" onclick="shareReportToZalo()">📤 Copy & Gửi Báo Cáo Qua Zalo</button>
-        </div>
-
         <div class="card-box">
-            <div style="font-size:12px;font-weight:700;color:#cbd5e1">TRA CỨU HUYỆT & KHAY KIM</div>
-            <input id="searchAcu" type="text" oninput="renderAcupoints()" placeholder="Tìm bệnh hoặc tên huyệt...">
-            <div id="acuContainer" style="margin-top:10px"></div>
-        </div>
-    </div>
-
-    <div class="bottom-nav">
-        <button id="nav-beds" class="nav-btn active" onclick="switchTab('beds')"><span class="nav-icon">🛏️</span>10 Giường</button>
 
