@@ -12,6 +12,17 @@ for (var i = 1; i <= 10; i++) {
     bedState[i] = { status: "EMPTY", sec: 0, patient: "", warned: false };
 }
 
+function extractPatientName(recordStr) {
+    var afterColon = recordStr.split(":")[1] || recordStr;
+    var pureName = afterColon.split("(")[0] || afterColon;
+    return pureName.trim();
+}
+
+function extractTicketNumber(recordStr) {
+    var ticketPart = recordStr.split(":")[0] || "";
+    return ticketPart.replace("BN-", "").trim();
+}
+
 function initBeds() {
     var grid = document.getElementById("bedsGrid");
     for (var i = 1; i <= 10; i++) {
@@ -83,7 +94,8 @@ function addPatient() {
     var name = document.getElementById("ptName").value.trim();
     var proto = document.getElementById("ptProto").value;
     if (!name) { alert("Vui lòng nhập tên bệnh nhân!"); return; }
-    queue.push("BN-00" + (nextTicket++) + ": " + name + " (" + proto + ")");
+    var ticketCode = String(nextTicket++).padStart(3, "0");
+    queue.push("BN-" + ticketCode + ": " + name + " (" + proto + ")");
     document.getElementById("ptName").value = "";
     updateTextViews();
     showTab("beds");
@@ -99,7 +111,9 @@ function handleBed(id) {
         st.sec = fast ? 123 : 1200;
         st.patient = pt;
         st.warned = false;
-        speakText("Mời " + pt.split(":")[1].split("(")[0] + " vào giường số " + id);
+        
+        var ptName = extractPatientName(pt);
+        speakText("Mời bệnh nhân " + ptName + " vào giường số " + id + ".");
     } else {
         st.status = "EMPTY";
         st.sec = 0;
@@ -180,12 +194,18 @@ setInterval(function() {
                 st.warned = true;
                 moveRobotTo(id);
                 if (queue.length > 0) {
-                    speakText("Mời " + queue[0].split(":")[1].split("(")[0] + " chuẩn bị vào giường số " + id);
+                    var nextRecord = queue[0];
+                    var nextTicketNum = extractTicketNumber(nextRecord);
+                    var nextPtName = extractPatientName(nextRecord);
+                    speakText("Mời bệnh nhân số " + nextTicketNum + ", " + nextPtName + ", chuẩn bị vào giường số " + id + ".");
                 } else {
                     speakText("Giường số " + id + " còn 2 phút, xe robot đang mang khay tới.");
                 }
             }
-            if (st.sec === 0) st.status = "FINISHED";
+            if (st.sec === 0 && st.status !== "FINISHED") {
+                st.status = "FINISHED";
+                speakText("Giường số " + id + " đã hết thời gian điện châm.");
+            }
             refreshBedUI(id);
         }
     }
